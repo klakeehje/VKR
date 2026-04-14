@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Для фотографий -->
+    <external-files-path
+        name="my_images"
+        path="Pictures" />
+    
+    <!-- Для PDF отчетов -->
+    <external-files-path
+        name="my_docs"
+        path="Documents" />
+</paths>

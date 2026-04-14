@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">CarAuditor</string>
+    <string name="add_car">Добавить автомобиль</string>
+    <string name="save_car">Сохранить автомобиль</string>
+
+    <!-- Персонализация и Настройки -->
+    <string name="pref_title">Персонализация подбора</string>
+    <string name="pref_description">Укажите опции, которые для вас важны в автомобиле. Система будет автоматически подсвечивать подходящие варианты.</string>
+    <string name="my_preferences">Мои предпочтения:</string>
+    <string name="pref_hint">Начните вводить (напр. кожа...)</string>
+    <string name="save_settings">Сохранить настройки</string>
+    <string name="back">Назад</string>
+    <string name="settings_saved">Настройки сохранены</string>
+
+    <!-- Аукционный лист - Опции -->
+    <string name="section_features">4. КОМПЛЕКТАЦИЯ И ОПЦИИ</string>
+    <string name="input_feature_hint">Введите опцию для добавления (напр. \'Люк\'):</string>
+    <string name="search_features">Поиск опций...</string>
+    <string name="feature_already_added">Эта опция уже добавлена</string>
+    <string name="match_percentage">Соответствие вашим предпочтениям: %1$d%%</string>
+
+    <!-- Общие сообщения -->
+    <string name="all_data_reset">Все данные сброшены</string>
+    <string name="auction_sheet_saved">✅ Аукционный лист сохранен!</string>
+</resources>

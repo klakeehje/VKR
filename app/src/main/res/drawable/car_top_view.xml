@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="400dp"
+    android:height="600dp"
+    android:viewportWidth="400"
+    android:viewportHeight="600">
+
+    <!-- ОСНОВНОЙ КОРПУС АВТОМОБИЛЯ -->
+    <path
+        android:fillColor="#F0F0F0"
+        android:strokeColor="#333333"
+        android:strokeWidth="3"
+        android:pathData="M200,20 C260,20 310,40 320,80 L330,200 C335,300 335,400 330,500 C320,560 280,580 200,580 C120,580 80,560 70,500 C65,400 65,300 70,200 L80,80 C90,40 140,20 200,20 Z" />
+
+    <!-- ЛОБОВОЕ СТЕКЛО -->
+    <path
+        android:fillColor="#E1F5FE"
+        android:strokeColor="#333333"
+        android:strokeWidth="2"
+        android:pathData="M110,180 L290,180 C280,140 260,120 200,120 C140,120 120,140 110,180 Z" />
+
+    <!-- КРЫША -->
+    <path
+        android:fillColor="#F5F5F5"
+        android:strokeColor="#333333"
+        android:strokeWidth="2"
+        android:pathData="M110,180 L290,180 L300,380 L100,380 Z" />
+
+    <!-- ЗАДНЕЕ СТЕКЛО -->
+    <path
+        android:fillColor="#E1F5FE"
+        android:strokeColor="#333333"
+        android:strokeWidth="2"
+        android:pathData="M100,380 L300,380 C295,430 270,450 200,450 C130,450 105,430 100,380 Z" />
+
+    <!-- КАПОТ (линии рельефа) -->
+    <path
+        android:strokeColor="#CCCCCC"
+        android:strokeWidth="1.5"
+        android:pathData="M140,30 L140,110 M260,30 L260,110" />
+
+    <!-- БОКОВЫЕ ЗЕРКАЛА -->
+    <path
+        android:fillColor="#333333"
+        android:pathData="M65,160 L50,165 L50,195 L68,190 Z" />
+    <path
+        android:fillColor="#333333"
+        android:pathData="M335,160 L350,165 L350,195 L332,190 Z" />
+
+    <!-- БАМПЕРЫ -->
+    <path
+        android:strokeColor="#999999"
+        android:strokeWidth="2"
+        android:pathData="M120,35 C160,25 240,25 280,35" /> 
+    <path
+        android:strokeColor="#999999"
+        android:strokeWidth="2"
+        android:pathData="M120,565 C160,575 240,565 280,565" />
+
+</vector>
