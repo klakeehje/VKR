@@ -9,6 +9,9 @@ import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.pdf.PdfDocument;
+import android.graphics.drawable.LayerDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.RectShape;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -209,8 +212,10 @@ public class AuctionSheetActivity extends AppCompatActivity {
         
         // 1. Заголовок
         paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
-        paint.setTextSize(22f);
-        canvas.drawText("AUCTION INSPECTION REPORT", 150f, 50f, paint);
+        paint.setTextSize(17f);
+        String title = "ОТЧЁТ ОСМОТРА АВТОМОБИЛЯ";
+        float titleWidth = paint.measureText(title);
+        canvas.drawText(title, (595f - titleWidth) / 2f, 45f, paint);
         
         // 2. Инфо об авто
         paint.setTextSize(12f);
@@ -279,7 +284,46 @@ public class AuctionSheetActivity extends AppCompatActivity {
         y+=15f;
         String notes = auctionSheet.getSpecialNotes();
         canvas.drawText("Заметки: " + (notes.isEmpty() ? "-" : notes), 40f, y, paint);
-        
+        y += 25f;
+
+        // 8. Легенда (расшифровка кодов повреждений)
+        paint.setTypeface(Typeface.create(Typeface.DEFAULT, Typeface.BOLD));
+        paint.setTextSize(11f);
+        canvas.drawText("РАСШИФРОВКА ОБОЗНАЧЕНИЙ ПОВРЕЖДЕНИЙ:", 40f, y, paint); y += 16f;
+        paint.setTypeface(Typeface.DEFAULT);
+        paint.setTextSize(9f);
+
+        String[] legend = {
+            "A1 - Царапина мелкая",
+            "A2 - Царапина средняя",
+            "A3 - Царапина крупная",
+            "U1 - Вмятина мелкая",
+            "U2 - Вмятина средняя",
+            "U3 - Вмятина крупная",
+            "B1 - Вмятина+царапина",
+            "B2 - Вмятина+царапина сильная",
+            "W1 - Окрас",
+            "W2 - Окрас заметный",
+            "W3 - Окрас плохой",
+            "S1 - Налёт",
+            "S2 - Ржавчина",
+            "C1 - Коррозия",
+            "C2 - Коррозия сквозная",
+            "P - Выгорание",
+            "X - Замена элемента",
+            "XX - Заменено"
+        };
+
+        int rows = 6;
+        int cols = 3;
+        float colWidth = 170f;
+        float startX = 40f;
+        for (int i = 0; i < legend.length; i++) {
+            int col = i / rows;
+            int row = i % rows;
+            canvas.drawText(legend[i], startX + col * colWidth, y + row * 13f, paint);
+        }
+
         document.finishPage(page);
 
         File file = new File(getExternalFilesDir(Environment.DIRECTORY_DOCUMENTS), "CarReport_" + currentCar.getVin() + ".pdf");
@@ -374,8 +418,21 @@ public class AuctionSheetActivity extends AppCompatActivity {
             ivPartPhotoPreview.setImageURI(Uri.parse(info.getPhotoPath()));
             ivPartPhotoPreview.setVisibility(View.VISIBLE);
         } else ivPartPhotoPreview.setVisibility(View.GONE);
-        for (View v : partViews.values()) v.setBackgroundResource(R.drawable.border_normal);
-        view.setBackgroundResource(R.drawable.border_selected);
+
+        // Снимаем выделение со всех деталей, сохраняя их цвет
+        for (Map.Entry<String, View> entry : partViews.entrySet()) {
+            String key = entry.getKey();
+            View v = entry.getValue();
+            Integer currentColor = (Integer) v.getTag(R.id.tag_part_color);
+            if (currentColor != null) {
+                v.setBackgroundColor(currentColor);
+            }
+            v.setTag(R.id.tag_selected, false);
+        }
+
+        // Устанавливаем выделение на выбранную деталь
+        view.setTag(R.id.tag_selected, true);
+        applyPartVisual(view);
     }
 
     private void setupPartViews() {
@@ -436,8 +493,40 @@ public class AuctionSheetActivity extends AppCompatActivity {
                 else if (gradesStr.contains("W") || gradesStr.contains("B")) color = Color.parseColor("#FF9800");
                 else color = Color.parseColor("#FFEB3B");
             }
-            v.setBackgroundColor(color); 
-            if (v.getBackground() != null) v.getBackground().setAlpha(120);
+            // Сохраняем цвет в теге
+            v.setTag(R.id.tag_part_color, color);
+            v.setBackgroundColor(color);
+            v.getBackground().setAlpha(120);
+            // Если деталь выделена, обновляем визуал
+            Boolean isSelected = (Boolean) v.getTag(R.id.tag_selected);
+            if (Boolean.TRUE.equals(isSelected)) {
+                applyPartVisual(v);
+            }
+        }
+    }
+
+    /**
+     * Применяет визуальное оформление детали: цвет + рамку выделения если нужно.
+     */
+    private void applyPartVisual(View v) {
+        Integer color = (Integer) v.getTag(R.id.tag_part_color);
+        Boolean isSelected = (Boolean) v.getTag(R.id.tag_selected);
+
+        if (color == null) return;
+
+        if (Boolean.TRUE.equals(isSelected)) {
+            // Создаём LayerDrawable: цвет + рамка выделения
+            android.graphics.drawable.ColorDrawable colorDrawable = new android.graphics.drawable.ColorDrawable(color);
+            colorDrawable.setAlpha(120);
+            android.graphics.drawable.Drawable borderDrawable = ContextCompat.getDrawable(this, R.drawable.border_selected);
+            LayerDrawable layerDrawable = new LayerDrawable(
+                new android.graphics.drawable.Drawable[]{colorDrawable, borderDrawable}
+            );
+            v.setBackground(layerDrawable);
+        } else {
+            // Только цвет
+            v.setBackgroundColor(color);
+            v.getBackground().setAlpha(120);
         }
     }
 

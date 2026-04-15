@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF"
+    android:background="@color/background"
     android:fillViewport="true">
 
     <LinearLayout
@@ -21,8 +21,8 @@
             android:textSize="18sp"
             android:textStyle="bold"
             android:gravity="center"
-            android:textColor="#D32F2F"
-            android:background="#FFEBEE"
+            android:textColor="@color/error"
+            android:background="@color/section_red_light"
             android:padding="12dp"
             android:layout_marginBottom="16dp"/>
 
@@ -33,6 +33,7 @@
             android:text="Автомобиль: "
             android:textSize="16sp"
             android:textStyle="bold"
+            android:textColor="@color/text_primary"
             android:layout_marginBottom="16dp"/>
 
         <!-- 1. СХЕМА -->
@@ -42,8 +43,8 @@
             android:text="1. СХЕМА АВТОМОБИЛЯ"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
-            android:background="#E3F2FD"
+            android:textColor="@color/info"
+            android:background="@color/section_blue_light"
             android:padding="8dp"
             android:layout_marginBottom="8dp"/>
 
@@ -72,12 +73,12 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/car_diagram" />
 
-            <View android:id="@+id/overlayLeftFrontFender" android:layout_width="50dp" android:layout_height="60dp" android:layout_marginTop="50dp" android:layout_marginStart="60dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="FRONT_FENDER_LEFT"/>
+            <View android:id="@+id/overlayLeftFrontFender" android:layout_width="60dp" android:layout_height="50dp" android:layout_marginTop="50dp" android:layout_marginStart="60dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="FRONT_FENDER_LEFT"/>
             <View android:id="@+id/overlayLeftFrontDoor" android:layout_width="40dp" android:layout_height="60dp" android:layout_below="@id/overlayLeftFrontFender" android:layout_alignStart="@id/overlayLeftFrontFender" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="DOOR_FRONT_LEFT"/>
             <View android:id="@+id/overlayLeftRearDoor" android:layout_width="40dp" android:layout_height="50dp" android:layout_below="@id/overlayLeftFrontDoor" android:layout_alignStart="@id/overlayLeftFrontDoor" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="DOOR_REAR_LEFT"/>
             <View android:id="@+id/overlayLeftQuarterPanel" android:layout_width="50dp" android:layout_height="40dp" android:layout_below="@id/overlayLeftRearDoor" android:layout_alignStart="@id/overlayLeftRearDoor" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="QUARTER_PANEL_LEFT"/>
             
-            <View android:id="@+id/overlayRightFrontFender" android:layout_width="50dp" android:layout_height="60dp" android:layout_marginTop="50dp" android:layout_alignParentEnd="true" android:layout_marginEnd="60dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="FRONT_FENDER_RIGHT"/>
+            <View android:id="@+id/overlayRightFrontFender" android:layout_width="60dp" android:layout_height="50dp" android:layout_marginTop="50dp" android:layout_alignParentEnd="true" android:layout_marginEnd="60dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="FRONT_FENDER_RIGHT"/>
             <View android:id="@+id/overlayRightFrontDoor" android:layout_width="40dp" android:layout_height="50dp" android:layout_below="@id/overlayRightFrontFender" android:layout_alignEnd="@id/overlayRightFrontFender" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="DOOR_FRONT_RIGHT"/>
             <View android:id="@+id/overlayRightRearDoor" android:layout_width="40dp" android:layout_height="50dp" android:layout_below="@id/overlayRightFrontDoor" android:layout_alignEnd="@id/overlayRightFrontDoor" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="DOOR_REAR_RIGHT"/>
             <View android:id="@+id/overlayRightQuarterPanel" android:layout_width="50dp" android:layout_height="60dp" android:layout_below="@id/overlayRightRearDoor" android:layout_alignEnd="@id/overlayRightRearDoor" android:layout_marginTop="5dp" android:background="#FFEB3B" android:alpha="0.4" android:tag="QUARTER_PANEL_RIGHT"/>
@@ -96,7 +97,8 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="12dp"
-            android:background="#F5F5F5"
+            android:background="@color/surface"
+            android:elevation="2dp"
             android:layout_marginBottom="16dp">
 
             <LinearLayout
@@ -133,25 +135,25 @@
         </LinearLayout>
 
         <!-- 2. ТАБЛИЦА ОЦЕНОК -->
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2. ТАБЛИЦА ОЦЕНОК" android:textSize="16sp" android:textStyle="bold" android:textColor="#1976D2" android:background="#E3F2FD" android:padding="8dp" android:layout_marginBottom="8dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2. ТАБЛИЦА ОЦЕНОК" android:textSize="16sp" android:textStyle="bold" android:textColor="@color/info" android:background="@color/section_blue_light" android:padding="8dp" android:layout_marginBottom="8dp"/>
         <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
-            <TableLayout android:id="@+id/tableExterior" android:layout_width="wrap_content" android:layout_height="wrap_content" android:stretchColumns="*" android:background="#FFFFFF" android:padding="4dp">
-                <TableRow android:background="#E0E0E0">
+            <TableLayout android:id="@+id/tableExterior" android:layout_width="wrap_content" android:layout_height="wrap_content" android:stretchColumns="*" android:background="@color/surface" android:padding="4dp">
+                <TableRow android:background="@color/divider">
                     <TextView android:layout_width="200dp" android:text="Деталь" android:padding="12dp" android:textStyle="bold"/>
                     <TextView android:layout_width="100dp" android:text="Оценка" android:padding="12dp" android:textStyle="bold" android:gravity="center"/>
                 </TableRow>
             </TableLayout>
         </HorizontalScrollView>
 
-        <!-- 3. КОМПЛЕКТАЦИЯ -->
+        <!-- 3. КОМПЛЕКТАЦИЯ И ОПЦИИ -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="3. КОМПЛЕКТАЦИЯ И ОПЦИИ"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
-            android:background="#E3F2FD"
+            android:textColor="@color/info"
+            android:background="@color/section_blue_light"
             android:padding="8dp"
             android:layout_marginBottom="8dp"/>
 
@@ -160,15 +162,15 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="12dp"
-            android:background="#E8F5E9"
+            android:background="@color/section_green_light"
             android:layout_marginBottom="16dp">
             <Button
                 android:id="@+id/btnShowAllFeaturesSheet"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="Добавить опции из списка"
-                android:backgroundTint="#4CAF50"
-                android:textColor="#FFFFFF"/>
+                android:backgroundTint="@color/success"
+                android:textColor="@color/white"/>
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/chipGroupFeatures"
                 android:layout_width="match_parent"
@@ -183,8 +185,8 @@
             android:text="4. ОСОБЫЕ ОТМЕТКИ"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
-            android:background="#E3F2FD"
+            android:textColor="@color/info"
+            android:background="@color/section_blue_light"
             android:padding="8dp"
             android:layout_marginBottom="8dp"/>
 
@@ -193,7 +195,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="12dp"
-            android:background="#FFF3E0"
+            android:background="@color/section_orange_light"
             android:layout_marginBottom="16dp">
             <CheckBox android:id="@+id/chkAccident" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="История аварий"/>
             <CheckBox android:id="@+id/chkFlood" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Затопление"/>
@@ -207,8 +209,8 @@
             android:text="5. ИТОГОВЫЙ ВЕРДИКТ СИСТЕМЫ"
             android:textSize="16sp"
             android:textStyle="bold"
-            android:textColor="#1976D2"
-            android:background="#E3F2FD"
+            android:textColor="@color/info"
+            android:background="@color/section_blue_light"
             android:padding="8dp"
             android:layout_marginBottom="8dp"/>
 
@@ -218,7 +220,7 @@
             android:layout_marginBottom="16dp"
             app:cardCornerRadius="8dp"
             app:cardElevation="4dp"
-            app:strokeColor="#1976D2"
+            app:strokeColor="@color/info"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -237,8 +239,8 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:orientation="vertical">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ОЦЕНКА АВТО:" android:textSize="12sp" android:textColor="#666666"/>
-                        <TextView android:id="@+id/tvFinalGradeValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:textSize="32sp" android:textStyle="bold" android:textColor="#1976D2"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ОЦЕНКА АВТО:" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvFinalGradeValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="-" android:textSize="32sp" android:textStyle="bold" android:textColor="@color/info"/>
                     </LinearLayout>
 
                     <LinearLayout
@@ -246,8 +248,8 @@
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:gravity="end">
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="СХОДСТВО КОМПЛЕКТАЦИЙ:" android:textSize="12sp" android:textColor="#666666"/>
-                        <TextView android:id="@+id/tvMatchValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="32sp" android:textStyle="bold" android:textColor="#4CAF50"/>
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="СХОДСТВО КОМПЛЕКТАЦИЙ:" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+                        <TextView android:id="@+id/tvMatchValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0%" android:textSize="32sp" android:textStyle="bold" android:textColor="@color/success"/>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
@@ -259,8 +261,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Сгенерировать PDF отчет"
-            android:backgroundTint="#1976D2"
-            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/info"
+            android:textColor="@color/white"
             android:layout_marginBottom="8dp"/>
 
         <Button
@@ -268,8 +270,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Вернуться к списку"
-            android:backgroundTint="#9E9E9E"
-            android:textColor="#FFFFFF"
+            android:backgroundTint="@color/text_hint"
+            android:textColor="@color/white"
             android:layout_marginBottom="32dp"/>
 
     </LinearLayout>

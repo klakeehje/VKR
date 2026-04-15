@@ -2,4 +2,35 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Основная палитра -->
+    <color name="primary">#5C6BC0</color>
+    <color name="primary_dark">#3F51B5</color>
+    <color name="primary_light">#7986CB</color>
+    <color name="accent">#26A69A</color>
+    <color name="accent_dark">#00897B</color>
+
+    <!-- Тексты -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Фоны -->
+    <color name="background">#F5F5F5</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="divider">#E0E0E0</color>
+
+    <!-- Статусы и оценки -->
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FF9800</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+
+    <!-- Мягкие фоны секций -->
+    <color name="section_blue_light">#E8EAF6</color>
+    <color name="section_green_light">#E8F5E9</color>
+    <color name="section_orange_light">#FFF3E0</color>
+    <color name="section_red_light">#FFEBEE</color>
 </resources>

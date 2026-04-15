@@ -5,7 +5,7 @@
 
     <!-- Персонализация и Настройки -->
     <string name="pref_title">Персонализация подбора</string>
-    <string name="pref_description">Укажите опции, которые для вас важны в автомобиле. Система будет автоматически подсвечивать подходящие варианты.</string>
+    <string name="pref_description">Укажите опции, которые для вас важны в автомобиле.</string>
     <string name="my_preferences">Мои предпочтения:</string>
     <string name="pref_hint">Начните вводить (напр. кожа...)</string>
     <string name="save_settings">Сохранить настройки</string>

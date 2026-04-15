@@ -5,15 +5,15 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:padding="16dp"
-    android:background="#FFFFFF">
+    android:background="@color/background">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/pref_title"
-        android:textSize="22sp"
+        android:textSize="24sp"
         android:textStyle="bold"
-        android:textColor="#1976D2"
+        android:textColor="@color/primary"
         android:layout_marginBottom="8dp"/>
 
     <TextView
@@ -21,7 +21,7 @@
         android:layout_height="wrap_content"
         android:text="@string/pref_description"
         android:textSize="14sp"
-        android:textColor="#666666"
+        android:textColor="@color/text_secondary"
         android:layout_marginBottom="24dp"/>
 
     <TextView
@@ -29,6 +29,8 @@
         android:layout_height="wrap_content"
         android:text="@string/my_preferences"
         android:textStyle="bold"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
         android:layout_marginBottom="8dp"/>
 
     <Button
@@ -36,8 +38,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="Выбрать предпочтения из списка"
-        android:backgroundTint="#1976D2"
-        android:textColor="#FFFFFF"/>
+        android:backgroundTint="@color/info"
+        android:textColor="@color/white"/>
 
     <com.google.android.material.chip.ChipGroup
         android:id="@+id/chipGroupPrefs"
@@ -50,7 +52,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="#EEEEEE"
+        android:background="@color/divider"
         android:layout_marginTop="24dp"
         android:layout_marginBottom="24dp"/>
 
@@ -59,8 +61,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/save_settings"
-        android:backgroundTint="#4CAF50"
-        android:textColor="#FFFFFF"
+        android:backgroundTint="@color/success"
+        android:textColor="@color/white"
         android:layout_marginTop="8dp"/>
 
     <Button
@@ -68,8 +70,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="@string/back"
-        android:backgroundTint="#9E9E9E"
-        android:textColor="#FFFFFF"
+        android:backgroundTint="@color/text_hint"
+        android:textColor="@color/white"
         android:layout_marginTop="8dp"/>
 
 </LinearLayout>
